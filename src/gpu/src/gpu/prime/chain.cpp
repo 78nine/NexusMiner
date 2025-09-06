@@ -1,5 +1,6 @@
 #include "chain.hpp"
 #include <sstream>
+#include <cstdint>
 
 namespace nexusminer {
     namespace gpu
@@ -25,7 +26,7 @@ namespace nexusminer {
             m_chain_state = Chain_state::closed;
         }
 
-        //analyze the chain fermat test results.  
+        //analyze the chain fermat test results.
         //return the starting offset and length of the longest fermat chain that meets the mininmum gap requirement
         void Chain::get_best_fermat_chain(uint64_t& base_offset, int& offset, int& best_length)
         {

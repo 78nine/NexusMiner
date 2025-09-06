@@ -1,5 +1,6 @@
 #ifndef NEXUSMINER_GPU_PRIME_TESTS_HPP
 #define NEXUSMINER_GPU_PRIME_TESTS_HPP
+#include <cstdint>
 #include <spdlog/spdlog.h>
 #include <boost/multiprecision/cpp_int.hpp>
 //#include "../cuda_prime/fermat_test.hpp"
@@ -20,7 +21,7 @@ namespace gpu
 		void math_test();
 
 	private:
-		
+
 		std::shared_ptr<spdlog::logger> m_logger;
 		int m_device = 0;
 		uint64_t m_fermat_test_count = 0;

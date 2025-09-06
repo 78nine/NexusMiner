@@ -4,6 +4,7 @@
 //tool to generate precomputed masks used by the small prime sieve
 
 #include <vector>
+#include <cstdint>
 //#include "sieve_utils.hpp"
 
 namespace nexusminer {
@@ -14,7 +15,7 @@ namespace nexusminer {
 		public:
 			//bit sieve with a mod 30 wheel uses 8 bits to represent a span of 30 integers excluding multiples of 2,3, and 5
 			static constexpr uint32_t sieve_span_per_byte = 30;
-			//use use four bytes per sieve word.  
+			//use use four bytes per sieve word.
 			using sieve_word_t = uint32_t;
 			static constexpr int sieve_word_bytes = sizeof(sieve_word_t);
 			static constexpr uint32_t sieve_span_per_word = sieve_span_per_byte * sieve_word_bytes;

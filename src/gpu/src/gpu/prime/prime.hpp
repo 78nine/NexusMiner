@@ -6,6 +6,7 @@
 #include <thread>
 #include <atomic>
 #include <mutex>
+#include <cstdint>
 #include <gmp.h>
 #include <spdlog/spdlog.h>
 #include <boost/multiprecision/cpp_int.hpp>

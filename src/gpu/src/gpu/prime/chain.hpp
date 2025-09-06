@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include <cstdint>
 //#include "sieve_utils.hpp"
 //#include "../cuda_prime/fermat_test.cuh"
 #include "gpu/prime_common.hpp"
@@ -10,15 +11,15 @@
 namespace nexusminer {
 	namespace gpu
 	{
-		//a candidate for a dense prime cluster.  A chain consists of a base integer plus a list of offsets. 
+		//a candidate for a dense prime cluster.  A chain consists of a base integer plus a list of offsets.
 		class Chain
 		{
 		public:
 			enum class Chain_state {
 				open, //immature chain empty or in process of being built
 				closed, //chain is complete and available for fermat testing
-				in_process, //fermat testing is in process. 
-				complete  //fermat testing is complete. 
+				in_process, //fermat testing is in process.
+				complete  //fermat testing is complete.
 			};
 
 			class Chain_offset {

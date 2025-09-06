@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <atomic>
+#include <cstdint>
 #include <spdlog/spdlog.h>
 #include <boost/multiprecision/cpp_int.hpp>
 #include <boost/multiprecision/gmp.hpp>
@@ -84,17 +85,17 @@ namespace nexusminer {
 			void generate_trial_divisors();
 
 		private:
-			//mod 30 wheel using primorial 2*3*5 = 30.  Each bit represents a possible prime location in the wheel {1,7,11,13,17,19,23,29} 
+			//mod 30 wheel using primorial 2*3*5 = 30.  Each bit represents a possible prime location in the wheel {1,7,11,13,17,19,23,29}
 			static constexpr int sieve30_offsets[]{ 1,7,11,13,17,19,23,29 };  // each bit in the sieve30 represets an offset from the base mod 30
 			static constexpr int sieve30_gaps[]{ 6,4,2,4,2,4,6,2 };
 			static constexpr int sieve30_index[]{ -1,0,-1,-1,-1,-1,-1, 1, -1, -1, -1, 2, -1, 3, -1, -1, -1, 4, -1, 5, -1, -1, -1, 6, -1, -1, -1, -1, -1, 7 };  //reverse lookup table (offset mod 30 to index)
 
 		public:
-			
+
 			//const uint32_t sieve_size_bytes = Cuda_sieve::m_kernel_sieve_size_bytes;  //size of the sieve in bytes
 			//const uint32_t sieve_size_words = Cuda_sieve::m_kernel_sieve_size_words;  //size of the sieve in words
-			//const uint32_t sieve_size = Cuda_sieve::m_kernel_sieve_size_words;  
-			static constexpr uint32_t m_sieve_range_per_word = Cuda_sieve::m_sieve_word_range;  
+			//const uint32_t sieve_size = Cuda_sieve::m_kernel_sieve_size_words;
+			static constexpr uint32_t m_sieve_range_per_word = Cuda_sieve::m_sieve_word_range;
 			static constexpr uint32_t m_sieve_range_per_byte = Cuda_sieve::m_sieve_byte_range;
 			static constexpr uint32_t m_sieve_bytes_per_word = Cuda_sieve::m_sieve_word_byte_count;
 
@@ -122,7 +123,7 @@ namespace nexusminer {
 			uint64_t m_chain_candidate_total_length = 0;
 			uint64_t m_trial_division_chains_busted = 0;
 			double m_best_chain = 0;
-			
+
 
 		private:
 			class Fermat_test_candidate {
@@ -135,7 +136,7 @@ namespace nexusminer {
 
 			std::shared_ptr<spdlog::logger> m_logger;
 
-			//each byte covers a range of 30 sieving primes 
+			//each byte covers a range of 30 sieving primes
 			//const uint32_t m_segment_size = sieve_size_bytes * Cuda_sieve::m_sieve_byte_range;
 
 			//the sieve.  each bit that is set represents a possible prime.
@@ -160,7 +161,7 @@ namespace nexusminer {
 			boost::multiprecision::uint1024_t m_sieve_start;  //starting integer for the sieve.  This must be a multiple of 30.
 			bool m_chain_in_process = false;
 			Chain m_current_chain;
-			
+
 			uint64_t m_sieve_run_count = 0;
 
 			Cuda_sieve m_cuda_sieve;
